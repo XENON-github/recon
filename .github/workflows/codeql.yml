@@ -11,6 +11,8 @@ permissions:
 
 jobs:
   analyze:
+    # Dependabot pull requests get a read-only token, so uploading CodeQL results would always be refused there.
+    if: github.actor != 'dependabot[bot]'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
