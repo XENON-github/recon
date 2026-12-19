@@ -89,7 +89,11 @@ TlsInspectResult tls_inspect(const net::Endpoint& ep, const std::string& sni,
         return res;
     }
     SSL_set_fd(ssl.get(), conn->fd());
-    if (!sni.empty() && !net::IpAddress::parse(sni)) SSL_set_tlsext_host_name(ssl.get(), sni.c_str());
+    if (!sni.empty() && !net::IpAddress::parse(sni)) {
+        // Call SSL_ctrl directly: the SSL_set_tlsext_host_name() macro expands to a C-style cast of the
+        // (const) name, which -Wold-style-cast (and therefore -Werror in CI) rejects.
+        SSL_ctrl(ssl.get(), SSL_CTRL_SET_TLSEXT_HOSTNAME, TLSEXT_NAMETYPE_host_name, const_cast<char*>(sni.c_str()));
+    }
 
     if (!drive(ssl.get(), conn->fd(), deadline, [&] { return SSL_connect(ssl.get()); })) {
         res.error = "TLS handshake failed";
