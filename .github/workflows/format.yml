@@ -1,0 +1,30 @@
+name: Format
+
+# One-click formatter. Actions -> "Format" -> Run workflow.
+# Formats the C++ sources with clang-format-18 using the repository's .clang-format (the same file set that the CI
+# "format" check verifies) and commits the result to the branch it was started on, so clang-format is not needed locally.
+# Note: pushes made with the built-in token do not start other workflows, so re-run CI afterwards.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends clang-format-18 cmake
+      - name: Format
+        run: |
+          cmake -S . -B build -DRECON_BUILD_TESTS=ON -DRECON_WITH_OPENSSL=OFF
+          cmake --build build --target format
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet; then echo "Already formatted: nothing to commit."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "style: apply clang-format"
+          git push
