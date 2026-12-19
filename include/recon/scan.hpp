@@ -1,4 +1,5 @@
-// Scan orchestration: ties the reactor, worker pool, probe engine and report model together.
+// Scan orchestration: ties the reactor, worker pool, probe engine and report
+// model together.
 #pragma once
 
 #include <vector>
@@ -8,8 +9,10 @@
 
 namespace recon {
 
-// Runs the whole scan described by `opt` against `targets`. Honours `cancel` (returns partial
-// results with summary.status == "cancelled"). Throws std::runtime_error on fatal failures.
-ScanReport run_scan(const Options& opt, const std::vector<Target>& targets, const CancelToken& cancel);
+// Runs the whole scan described by `opt` against `targets`. Honours `cancel`
+// (returns partial results with summary.status == "cancelled"). Throws
+// std::runtime_error on fatal failures.
+ScanReport run_scan(const Options &opt, const std::vector<Target> &targets,
+                    const CancelToken &cancel);
 
-}  // namespace recon
+} // namespace recon
