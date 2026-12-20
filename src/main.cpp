@@ -20,7 +20,7 @@ extern "C" void on_signal(int) {
 } // lock-free atomic store: signal-safe
 
 void install_signal_handlers() {
-  struct sigaction sa{};
+  struct sigaction sa = {};
   sa.sa_handler = on_signal;
   sigemptyset(&sa.sa_mask);
   sa.sa_flags =

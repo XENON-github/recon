@@ -15,7 +15,7 @@ std::string tmpdir() {
   return ::mkdtemp(t) != nullptr ? std::string(t) : std::string();
 }
 unsigned mode_of(const std::string &p) {
-  struct stat st{};
+  struct stat st = {};
   return ::stat(p.c_str(), &st) == 0 ? (st.st_mode & 0777U) : 0U;
 }
 std::string slurp(const std::string &p) {

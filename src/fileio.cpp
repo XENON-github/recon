@@ -22,7 +22,7 @@ bool write_file_private(const std::string &path, std::string_view data,
                 : "cannot open '" + path + "' for writing";
     return false;
   }
-  struct stat st{};
+  struct stat st = {};
   if (::fstat(fd.get(), &st) == 0 &&
       S_ISDIR(st.st_mode)) { // defensive: O_WRONLY already fails on dirs
     error = "'" + path + "' is a directory";
